@@ -169,10 +169,10 @@
       <button class="icon-btn" onclick={() => go(1)} aria-label="Next day"><Icon name="right" size={16} /></button>
     </div>
     <h2>{longDay(app.day)}</h2>
-    {#if !isToday}<button class="btn small ghost" onclick={() => (app.day = startOfDay(app.now))}>Today</button>{/if}
+    {#if !isToday}<button class="btn sm ghost" onclick={() => (app.day = startOfDay(app.now))}>Today</button>{/if}
     <div class="grow"></div>
     <span class="total">Tracked <b class="num">{hm(total)}</b></span>
-    <button class="btn small" onclick={addEntry}><Icon name="plus" size={14} /> Add entry</button>
+    <button class="btn sm" onclick={addEntry}><Icon name="plus" size={14} /> Add entry</button>
   </header>
 
   <div class="week">
@@ -185,7 +185,7 @@
     {/each}
   </div>
 
-  <div class="panel board">
+  <div class="board">
     <div class="scroller" bind:this={scroller}>
       <div class="grid" style:height="{24 * PX}px">
         <div class="gutter">
@@ -255,74 +255,66 @@
 </div>
 
 <style>
-  .timeline { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 14px; padding: 4px 20px 20px; }
-  header { display: flex; align-items: center; gap: 10px; }
-  .nav { display: flex; gap: 2px; margin-left: -6px; }
-  h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.005em; }
+  .timeline { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 22px; padding: 26px 48px 0 56px; }
+  header { display: flex; align-items: center; gap: 12px; }
+  .nav { display: flex; gap: 2px; margin-left: -8px; }
+  h2 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.015em; }
   .grow { flex: 1; }
-  .total { color: var(--faint); margin-right: 6px; }
-  .total b { color: var(--text); font-weight: 600; margin-left: 4px; }
+  .total { color: var(--faint); margin-right: 8px; font-size: 13px; }
+  .total b { color: var(--text); font-weight: 500; font-size: 22px; margin-left: 6px; }
 
-  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
-  .day {
-    display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; text-align: left;
-    background: var(--surface); border: 1px solid var(--line);
-    transition: background 120ms, border-color 120ms;
-  }
-  .day:hover { background: var(--raised); }
-  .day.on { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--raised); }
-  .wd { font-size: 12px; color: var(--faint); }
-  .dn { color: var(--muted); }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 18px; }
+  .day { display: grid; gap: 3px; padding: 4px 0 0; text-align: left; border-radius: 0; }
+  .wd { font-size: 12.5px; color: var(--faint); }
+  .dn { color: var(--dim); }
+  .day:hover .wd { color: var(--muted); }
   .day.today .wd, .day.today .dn { color: var(--accent-text); }
-  .dt { font-size: 15px; font-weight: 500; }
-  .meter { height: 3px; border-radius: 3px; background: var(--bg); overflow: hidden; }
-  .meter span { display: block; height: 100%; background: color-mix(in srgb, var(--accent) 60%, #555); border-radius: 3px; }
+  .dt { font-size: 17px; font-weight: 500; color: var(--muted); }
+  .day.on .dt { color: var(--text); }
+  .meter { height: 2px; margin-top: 6px; background: var(--line); overflow: hidden; border-radius: 2px; }
+  .meter span { display: block; height: 100%; background: #4a4743; }
+  .day.on .meter { height: 3px; }
   .day.on .meter span { background: var(--accent); }
 
-  .board { position: relative; overflow: hidden; min-height: 0; }
-  .scroller { height: 100%; overflow-y: auto; }
-  .grid { position: relative; display: grid; grid-template-columns: 64px 1fr; margin: 10px 0; }
+  .board { position: relative; overflow: hidden; min-height: 0; border-top: 1px solid var(--line); margin-right: -20px; }
+  .scroller { height: 100%; overflow-y: auto; padding-right: 20px; }
+  .grid { position: relative; display: grid; grid-template-columns: 64px 1fr; margin: 12px 0; }
   .gutter { position: relative; }
-  .hour { position: absolute; right: 12px; transform: translateY(-50%); font-size: 11px; color: var(--faint); }
-  .canvas { position: relative; margin-right: 14px; cursor: crosshair; touch-action: none; }
+  .hour { position: absolute; left: 0; transform: translateY(-50%); font-size: 11px; color: var(--faint); }
+  .canvas { position: relative; cursor: crosshair; touch-action: none; }
   .line { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); pointer-events: none; }
 
   .block {
     position: absolute; overflow: hidden; cursor: grab;
-    display: grid; align-content: start; gap: 1px; padding: 6px 10px;
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--c) 17%, var(--surface));
-    border: 1px solid color-mix(in srgb, var(--c) 28%, transparent);
-    box-shadow: inset 3px 0 0 var(--c);
-    transition: box-shadow 120ms, background 120ms;
+    display: grid; align-content: start; gap: 1px; padding: 7px 12px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--c) 26%, var(--bg));
+    transition: background 120ms, box-shadow 120ms;
   }
-  .block:hover { background: color-mix(in srgb, var(--c) 24%, var(--surface)); }
-  .block.dragging { cursor: grabbing; z-index: 5; box-shadow: inset 3px 0 0 var(--c), 0 8px 24px rgb(0 0 0 / 0.4); }
+  .block:hover { background: color-mix(in srgb, var(--c) 34%, var(--bg)); }
+  .block.dragging { cursor: grabbing; z-index: 5; box-shadow: 0 10px 30px rgb(0 0 0 / 0.5); }
   .block.live {
     cursor: pointer;
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 20%, var(--surface)), color-mix(in srgb, var(--c) 10%, var(--surface)));
-    border-bottom-style: dashed;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 40%, var(--bg)), color-mix(in srgb, var(--c) 18%, var(--bg)));
+    box-shadow: 0 0 30px -6px color-mix(in srgb, var(--c) 40%, transparent);
   }
   .block.compact { padding-top: 2px; padding-bottom: 2px; grid-auto-flow: column; justify-content: start; gap: 10px; align-items: center; }
-  .b-name { font-weight: 600; font-size: 12.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .b-time { font-size: 11.5px; color: color-mix(in srgb, var(--c) 45%, var(--muted)); white-space: nowrap; }
+  .b-name { font-weight: 600; font-size: 12.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--c) 30%, white); }
+  .b-time { font-size: 11.5px; color: color-mix(in srgb, var(--c) 35%, var(--muted)); white-space: nowrap; }
   .b-note { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .edge { position: absolute; left: 0; right: 0; height: 7px; cursor: ns-resize; z-index: 2; }
   .edge.top { top: -2px; }
   .edge.bottom { bottom: -2px; }
 
   .ghost {
-    position: absolute; left: 4px; right: 4px; border-radius: 8px; pointer-events: none;
+    position: absolute; left: 4px; right: 4px; border-radius: 9px; pointer-events: none;
     background: var(--accent-soft); border: 1px dashed color-mix(in srgb, var(--accent) 60%, transparent);
     display: grid; place-items: center; color: var(--accent-text); font-size: 12px; font-weight: 500;
   }
 
-  .now { position: absolute; left: -6px; right: 0; height: 2px; background: var(--accent); pointer-events: none; z-index: 4; }
-  .now::before { content: ""; position: absolute; left: 0; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .now span {
-    position: absolute; right: 6px; top: -9px; padding: 1px 6px; border-radius: 6px;
-    background: var(--accent); color: #17110f; font-size: 10.5px; font-weight: 600;
-  }
+  .now { position: absolute; left: -8px; right: 0; height: 1.5px; background: var(--accent); pointer-events: none; z-index: 4; }
+  .now::before { content: ""; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .now span { position: absolute; left: -58px; top: -8px; font-size: 11px; font-weight: 600; color: var(--accent-text); }
 
-  .hint { position: absolute; bottom: 14px; left: 0; right: 0; margin: 0; text-align: center; color: var(--faint); pointer-events: none; }
+  .hint { position: absolute; bottom: 18px; left: 0; right: 0; margin: 0; text-align: center; color: var(--faint); pointer-events: none; }
 </style>

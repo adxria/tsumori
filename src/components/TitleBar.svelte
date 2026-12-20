@@ -4,7 +4,6 @@
   import { windowControl } from "../lib/api";
   import { clock } from "../lib/time";
   import Icon from "./Icon.svelte";
-  import Mark from "./Mark.svelte";
 
   const tabs: { id: View; label: string }[] = [
     { id: "track", label: "Track" },
@@ -16,10 +15,7 @@
 </script>
 
 <header data-tauri-drag-region>
-  <div class="brand" data-tauri-drag-region>
-    <Mark size={18} />
-    <span class="name" data-tauri-drag-region>積もり</span>
-  </div>
+  <span class="logo" data-tauri-drag-region>積もり</span>
 
   <nav>
     {#each tabs as t}
@@ -30,76 +26,47 @@
   <div class="grow" data-tauri-drag-region></div>
 
   {#if elapsed && app.view !== "track"}
-    <button class="pill" onclick={() => (app.view = "track")} title="Currently tracking">
-      <span class="dot live" style:--c={app.color(app.data.running?.context)}></span>
-      <span class="pill-name">{app.name(app.data.running?.context)}</span>
+    <button class="now" onclick={() => (app.view = "track")} title="Back to the timer">
+      <span class="dot" style:--c={app.color(app.data.running?.context)}></span>
+      <span class="who">{app.name(app.data.running?.context)}</span>
       <span class="num">{elapsed[0]}<span class="sec">:{elapsed[1]}</span></span>
     </button>
   {/if}
 
-  <button class="search" onclick={() => (ui.palette = true)} title="Switch context">
-    <Icon name="search" size={14} />
-    <span>Switch to…</span>
-    <span class="kbd">Ctrl K</span>
+  <button class="hint" onclick={() => (ui.palette = true)} title="Switch context or run a command">
+    <span class="kbd">Ctrl K</span> to switch
   </button>
-  <button class="icon-btn" onclick={() => (ui.settings = true)} title="Settings (Ctrl ,)"><Icon name="gear" size={16} /></button>
+  <button class="icon-btn" onclick={() => (ui.settings = true)} title="Settings (Ctrl ,)" aria-label="Settings"><Icon name="gear" size={16} /></button>
 
   <div class="win">
-    <button onclick={() => windowControl("minimize")} aria-label="Minimize"><Icon name="minimize" size={14} stroke={1.3} /></button>
-    <button onclick={() => windowControl("maximize")} aria-label="Maximize"><Icon name="maximize" size={12} stroke={1.3} /></button>
-    <button class="close" onclick={() => windowControl("close")} aria-label="Close"><Icon name="close" size={14} stroke={1.3} /></button>
+    <button onclick={() => windowControl("minimize")} aria-label="Minimize"><Icon name="minimize" size={13} stroke={1.2} /></button>
+    <button onclick={() => windowControl("maximize")} aria-label="Maximize"><Icon name="maximize" size={11} stroke={1.2} /></button>
+    <button class="close" onclick={() => windowControl("close")} aria-label="Close"><Icon name="close" size={13} stroke={1.2} /></button>
   </div>
 </header>
 
 <style>
-  header {
-    height: 52px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding-left: 18px;
-  }
-  .brand { display: flex; align-items: center; gap: 9px; margin-right: 22px; }
-  .name {
-    font-family: var(--font-jp);
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-  }
-  nav { display: flex; gap: 2px; }
+  header { height: 48px; display: flex; align-items: center; gap: 8px; padding-left: 28px; }
+  .logo { font-family: var(--font-jp); font-weight: 700; font-size: 17px; letter-spacing: 0.08em; margin-right: 24px; }
+  nav { display: flex; gap: 22px; }
   nav button {
-    height: 30px; padding: 0 12px; border-radius: 8px;
-    color: var(--muted); font-weight: 500;
-    transition: color 120ms, background 120ms;
+    padding: 4px 0 3px; color: var(--dim); font-weight: 500; font-size: 13.5px;
+    border-bottom: 1.5px solid transparent; transition: color 120ms, border-color 200ms;
   }
   nav button:hover { color: var(--text); }
-  nav button.on { color: var(--text); background: var(--hover); }
+  nav button.on { color: var(--text); border-color: var(--accent); }
   .grow { flex: 1; align-self: stretch; }
 
-  .pill {
-    display: flex; align-items: center; gap: 8px;
-    height: 30px; padding: 0 12px; border-radius: 15px; margin-right: 4px;
-    background: var(--accent-soft); color: var(--accent-text); font-weight: 500;
-  }
-  .pill-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sec { opacity: 0.55; }
-  .live { animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: 0.35; } }
+  .now { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 15px; font-size: 13px; color: var(--soft); }
+  .now:hover { background: var(--hover); }
+  .who { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sec { color: var(--faint); }
 
-  .search {
-    display: flex; align-items: center; gap: 8px;
-    height: 30px; padding: 0 6px 0 10px; border-radius: 8px;
-    color: var(--faint); border: 1px solid var(--line);
-    transition: border-color 120ms, color 120ms;
-  }
-  .search:hover { color: var(--muted); border-color: var(--line-strong); }
-  .search span:not(.kbd) { padding-right: 18px; }
+  .hint { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px; border-radius: 15px; color: var(--faint); font-size: 12.5px; }
+  .hint:hover { color: var(--muted); background: var(--hover); }
 
-  .win { display: flex; align-self: stretch; margin-left: 8px; }
-  .win button {
-    width: 46px; display: grid; place-items: center; color: var(--muted);
-    transition: background 100ms, color 100ms;
-  }
+  .win { display: flex; align-self: stretch; margin-left: 6px; }
+  .win button { width: 46px; display: grid; place-items: center; color: var(--dim); transition: background 100ms, color 100ms; }
   .win button:hover { background: rgb(255 255 255 / 0.06); color: var(--text); }
   .win .close:hover { background: #c42b1c; color: #fff; }
 </style>

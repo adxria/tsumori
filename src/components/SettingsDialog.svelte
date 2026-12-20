@@ -60,7 +60,7 @@
       </div>
       <div class="row">
         <div class="txt"><b>Chime when a break ends</b><small>A notification is always shown.</small></div>
-        <button class="btn small ghost" onclick={chime}>Preview</button>
+        <button class="btn sm ghost" onclick={chime}>Preview</button>
         <button class="toggle" class:on={s.sound} onclick={() => set("sound", !s.sound)} aria-label="Toggle chime"></button>
       </div>
     </section>
@@ -77,7 +77,7 @@
       </div>
       <div class="row">
         <div class="txt"><b>Week starts on</b></div>
-        <div class="seg">
+        <div class="tabs">
           <button class:on={s.weekStart === 1} onclick={() => set("weekStart", 1)}>Monday</button>
           <button class:on={s.weekStart === 0} onclick={() => set("weekStart", 0)}>Sunday</button>
         </div>
@@ -88,9 +88,9 @@
       <h3>Data</h3>
       <p class="note">Everything stays on this computer. A daily backup of the last two weeks is kept automatically.</p>
       <div class="buttons">
-        <button class="btn small" onclick={exportJson}><Icon name="download" size={14} /> Export backup</button>
-        <button class="btn small" onclick={importJson}><Icon name="upload" size={14} /> Import backup</button>
-        <button class="btn small ghost" onclick={exportCsv}>Export CSV</button>
+        <button class="btn sm" onclick={exportJson}><Icon name="download" size={14} /> Export backup</button>
+        <button class="btn sm" onclick={importJson}><Icon name="upload" size={14} /> Import backup</button>
+        <button class="btn sm ghost" onclick={exportCsv}>Export CSV</button>
       </div>
       {#if folder}<p class="path"><Icon name="folder" size={13} /> <span>{folder}</span></p>{/if}
     </section>

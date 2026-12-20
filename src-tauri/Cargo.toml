@@ -1,6 +1,6 @@
 [package]
 name = "tsumori"
-version = "0.1.0"
+version = "0.2.0"
 description = "A calm desktop time tracker built around nested contexts"
 authors = ["adxria"]
 license = "MIT"

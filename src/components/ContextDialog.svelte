@@ -80,7 +80,7 @@
       {/if}
       <div class="grow"></div>
       <button type="button" class="btn ghost" onclick={close}>Cancel</button>
-      <button type="submit" class="btn primary" disabled={!name.trim()}>{existing ? "Save" : "Create"}</button>
+      <button type="submit" class="btn solid" disabled={!name.trim()}>{existing ? "Save" : "Create"}</button>
     </footer>
   </form>
 </Modal>
@@ -98,7 +98,7 @@
   }
   .chip:hover { transform: scale(1.1); }
   .chip.on { box-shadow: 0 0 0 2px var(--raised), 0 0 0 4px var(--c); }
-  .picker-wrap { border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); padding: 2px; }
+  .picker-wrap { border: 1px solid var(--line-strong); border-radius: 10px; background: rgb(0 0 0 / 0.2); padding: 2px; }
   .picker-wrap :global(.trigger) { width: 100%; }
   .picker-wrap :global(.trigger svg:last-child) { margin-left: auto; }
   footer { display: flex; gap: 8px; margin-top: 4px; }

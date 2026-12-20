@@ -4,10 +4,10 @@ import { ancestry, buildTree, flatten } from "./tree";
 import { MIN, overlap, startOfDay } from "./time";
 
 export const PALETTE = [
-  "#ff8f70", "#f7b955", "#e3d26f", "#9ad27e", "#5fd4a8", "#56c8e0",
-  "#6aa8ff", "#9b8cff", "#d68cff", "#ff86c8", "#ff6b81", "#b9ada1",
+  "#e08a5c", "#e9a26a", "#f0b47c", "#d6b25e", "#a9bf6f", "#6fae96",
+  "#7fc0b7", "#6f9bd1", "#8f93dc", "#b28bd0", "#d48aa8", "#b0a597",
 ];
-export const IDLE_ACCENT = "#ff8f70";
+export const IDLE_ACCENT = "#e9a26a";
 
 export type View = "track" | "timeline" | "insights";
 

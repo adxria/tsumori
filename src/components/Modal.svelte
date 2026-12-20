@@ -36,24 +36,24 @@
     z-index: 50;
     display: grid;
     place-items: center;
-    background: rgb(6 6 9 / 0.55);
-    backdrop-filter: blur(6px);
+    background: rgb(10 9 8 / 0.6);
+    backdrop-filter: blur(4px);
   }
   .card {
     max-width: calc(100vw - 48px);
     max-height: calc(100vh - 80px);
     overflow: auto;
     background: var(--raised);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    border-radius: 20px;
     box-shadow: var(--shadow-lg);
-    padding: 22px 24px 20px;
+    padding: 26px 28px 24px;
   }
   h2 {
-    margin: 0 0 18px;
-    font-size: 15px;
+    margin: 0 0 22px;
+    font-size: 20px;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
   }
   footer {
     display: flex;

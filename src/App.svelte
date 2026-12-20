@@ -71,14 +71,12 @@
 <style>
   .shell {
     /* Re-derived here so they follow the live accent, not the default. */
-    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
-    --accent-text: color-mix(in srgb, var(--accent) 70%, white);
+    --accent-soft: color-mix(in srgb, var(--accent) 13%, transparent);
+    --accent-text: color-mix(in srgb, var(--accent) 55%, white);
     height: 100%;
     display: grid;
     grid-template-rows: auto 1fr;
-    background:
-      radial-gradient(1200px 500px at 15% -10%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
-      var(--bg);
+    background: var(--bg);
   }
   main { min-height: 0; overflow: hidden; }
   .toasts {
@@ -86,8 +84,8 @@
     display: grid; gap: 8px; z-index: 80; pointer-events: none;
   }
   .toast {
-    padding: 10px 16px; border-radius: 12px; background: #26262d; border: 1px solid var(--line-strong);
+    padding: 10px 18px; border-radius: 20px; background: #2a2826; border: 1px solid var(--line-strong);
     box-shadow: var(--shadow-lg); font-weight: 500; max-width: 460px; text-align: center;
   }
-  .toast.error { background: #3a1f22; border-color: #5a2a2f; color: #ffc9c9; }
+  .toast.error { background: #3a2220; border-color: #5a302b; color: #f6c2bb; }
 </style>

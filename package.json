@@ -1,7 +1,7 @@
 {
   "name": "tsumori",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A calm desktop time tracker built around nested contexts",
   "license": "MIT",
   "type": "module",
@@ -12,6 +12,7 @@
     "tauri": "tauri"
   },
   "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.1.1",
     "@tauri-apps/api": "^2.1.1"
   },
   "devDependencies": {

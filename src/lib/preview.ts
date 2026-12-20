@@ -14,16 +14,16 @@ function sample(): Data {
     d.contexts.push(c);
     return c.id;
   };
-  const motion = add("Motion", "#ff8f70", null);
-  const ae = add("After Effects", "#9b8cff", motion);
-  const learning = add("Learning", "#6aa8ff", ae);
-  const client = add("Client work", "#ff86c8", ae);
-  const blender = add("Blender", "#f7b955", motion);
-  const japanese = add("Japanese", "#5fd4a8", null);
-  const reading = add("Reading", "#9ad27e", japanese);
-  const anki = add("Anki", "#56c8e0", japanese);
-  const code = add("Code", "#d68cff", null);
-  const rust = add("Rust", "#ff6b81", code);
+  const motion = add("Motion", "#e08a5c", null);
+  const ae = add("After Effects", "#e9a26a", motion);
+  const learning = add("Learning", "#f0b47c", ae);
+  const client = add("Client work", "#d48aa8", ae);
+  const blender = add("Blender", "#d6b25e", motion);
+  const japanese = add("Japanese", "#6fae96", null);
+  const reading = add("Reading", "#a9bf6f", japanese);
+  const anki = add("Anki", "#7fc0b7", japanese);
+  const code = add("Code", "#6f9bd1", null);
+  const rust = add("Rust", "#8f93dc", code);
   const pool = [learning, learning, client, blender, ae, reading, anki, rust, rust, motion];
 
   const today = new Date();
@@ -31,7 +31,7 @@ function sample(): Data {
   for (let day = 20; day >= 0; day--) {
     const base = today.getTime() - day * 24 * H;
     let t = base + 9 * H + ((day * 7) % 5) * 10 * M;
-    const blocks = 2 + ((day * 13) % 4);
+    const blocks = day === 0 ? 6 : 2 + ((day * 13) % 4);
     for (let i = 0; i < blocks; i++) {
       const len = (25 + ((day * 31 + i * 17) % 80)) * M;
       const end = t + len;

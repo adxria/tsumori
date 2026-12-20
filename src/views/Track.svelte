@@ -1,24 +1,24 @@
 <script lang="ts">
-  import NowCard from "../components/NowCard.svelte";
-  import ContextTree from "../components/ContextTree.svelte";
-  import TodayPanel from "../components/TodayPanel.svelte";
+  import Hero from "../components/Hero.svelte";
+  import Strata from "../components/Strata.svelte";
+  import ContextTable from "../components/ContextTable.svelte";
 </script>
 
 <div class="track">
-  <div class="left">
-    <NowCard />
-    <ContextTree />
+  <div class="top">
+    <Hero />
+    <Strata />
   </div>
-  <TodayPanel />
+  <ContextTable />
 </div>
 
 <style>
   .track {
     height: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 330px;
-    gap: 16px;
-    padding: 4px 20px 20px;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 34px;
+    padding: 30px 48px 0 56px;
   }
-  .left { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; min-height: 0; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 56px; }
 </style>

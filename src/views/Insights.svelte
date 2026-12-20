@@ -81,7 +81,7 @@
 
 <div class="insights">
   <header>
-    <div class="seg">
+    <div class="tabs">
       <button class:on={span === "week"} onclick={() => (span = "week")}>Week</button>
       <button class:on={span === "month"} onclick={() => (span = "month")}>Month</button>
       <button class:on={span === "year"} onclick={() => (span = "year")}>Year</button>
@@ -91,28 +91,28 @@
       <button class="icon-btn" onclick={() => shift(1)} aria-label="Next"><Icon name="right" size={16} /></button>
     </div>
     <h2>{title}</h2>
-    {#if !isCurrent}<button class="btn small ghost" onclick={() => (anchor = app.today)}>Now</button>{/if}
+    {#if !isCurrent}<button class="btn sm ghost" onclick={() => (anchor = app.today)}>Now</button>{/if}
   </header>
 
   <div class="scroll">
     <div class="stats">
-      <div class="panel stat">
+      <div class="stat">
         <span class="label">Total</span>
         <span class="v num">{hm(total)}</span>
       </div>
-      <div class="panel stat">
+      <div class="stat">
         <span class="label">Daily average</span>
         <span class="v num">{hm(total / elapsedDays)}</span>
         {#if activeDays !== null}<span class="s">{activeDays} active {activeDays === 1 ? "day" : "days"}</span>{/if}
       </div>
-      <div class="panel stat">
+      <div class="stat">
         <span class="label">{span === "year" ? "Best month" : "Best day"}</span>
         <span class="v num">{best ? hm(best.sum) : "–"}</span>
         {#if best}<span class="s">{span === "year" ? best.label : `${weekday(best.from)} ${new Date(best.from).getDate()}`}</span>{/if}
       </div>
     </div>
 
-    <section class="panel chart">
+    <section class="chart">
       <div class="plot" style:--n={columns.length}>
         {#each Array(Math.round(ceiling / gridStep) + 1) as _, i}
           <div class="gl" style:bottom="{(i * gridStep / ceiling) * 100}%"><span class="num">{i * gridStep / HOUR}h</span></div>
@@ -146,11 +146,11 @@
       </div>
     </section>
 
-    <section class="panel table">
+    <section class="table">
       <div class="th"><span class="label">Context</span><span class="label">Time</span><span class="label">Share</span></div>
       {#each breakdown as n (n.ctx.id)}
         {@const ms = totals.get(n.ctx.id) ?? 0}
-        <div class="tr" style:--depth={n.depth} style:--c={n.ctx.color}>
+        <div class="tr" class:parent={n.children.length > 0} style:--depth={n.depth} style:--c={n.ctx.color}>
           <span class="tn"><span class="dot"></span>{n.ctx.name}</span>
           <span class="bar"><span style:width="{total ? (ms / total) * 100 : 0}%"></span></span>
           <span class="num t">{hm(ms)}</span>
@@ -172,51 +172,50 @@
 </div>
 
 <style>
-  .insights { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; padding: 4px 20px 0; }
-  header { display: flex; align-items: center; gap: 12px; }
-  .nav { display: flex; gap: 2px; }
-  h2 { margin: 0; font-size: 19px; font-weight: 600; }
-  .scroll { overflow-y: auto; display: grid; gap: 16px; align-content: start; padding-bottom: 20px; margin-right: -10px; padding-right: 10px; }
+  .insights { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 22px; padding: 26px 48px 0 56px; }
+  header { display: flex; align-items: center; gap: 14px; }
+  .nav { display: flex; gap: 2px; margin-left: 10px; }
+  h2 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.015em; }
+  .scroll { overflow-y: auto; display: grid; gap: 34px; align-content: start; padding-bottom: 28px; margin-right: -20px; padding-right: 20px; }
 
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .stat { padding: 16px 18px; display: grid; gap: 4px; }
-  .v { font-family: var(--font-display); font-size: 30px; font-weight: 300; line-height: 1.15; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .stat { display: grid; gap: 4px; align-content: start; }
+  .v { font-size: 44px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
   .s { color: var(--faint); font-size: 12.5px; }
 
-  .chart { padding: 22px 22px 14px 56px; }
+  .chart { padding-left: 34px; }
   .plot { position: relative; height: 220px; }
   .gl { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
   .gl span { position: absolute; right: calc(100% + 10px); top: -8px; font-size: 10.5px; color: var(--faint); }
-  .cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: clamp(2px, 1.2vw, 14px); align-items: end; }
+  .cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: clamp(2px, 1.2vw, 16px); align-items: end; }
   .c { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
-  .stack { width: min(100%, 44px); display: flex; flex-direction: column-reverse; gap: 2px; border-radius: 6px; overflow: hidden; transition: height 300ms cubic-bezier(0.2, 0.7, 0.3, 1); }
-  .stack span { background: var(--c); min-height: 2px; }
-  .c:hover .stack { filter: brightness(1.15); }
+  .stack { width: min(100%, 46px); display: flex; flex-direction: column-reverse; gap: 2px; transition: height 300ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+  .stack span { background: var(--c); min-height: 2px; border-radius: 4px; }
+  .c:hover .stack { filter: brightness(1.12); }
   .tip {
-    position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 5; min-width: 180px;
-    display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px;
-    background: #24242b; border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg);
-    font-size: 12px; pointer-events: none; bottom: auto; top: 0; transform: translate(-50%, -105%);
+    position: absolute; left: 50%; top: 0; z-index: 5; min-width: 190px;
+    display: grid; gap: 5px; padding: 12px 14px; border-radius: 12px;
+    background: var(--raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg);
+    font-size: 12px; pointer-events: none; transform: translate(-50%, -105%);
   }
   .tip.right { left: auto; right: 50%; transform: translate(0, -105%); }
   .tip span { display: flex; align-items: center; gap: 8px; color: var(--muted); }
   .tip em { margin-left: auto; font-style: normal; color: var(--text); }
-  .labels { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: clamp(2px, 1.2vw, 14px); margin-top: 8px; }
+  .labels { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: clamp(2px, 1.2vw, 16px); margin-top: 10px; }
   .labels span { text-align: center; font-size: 11px; color: var(--faint); white-space: nowrap; }
   .labels .today { color: var(--accent-text); font-weight: 600; }
 
-  .table { padding: 12px 10px 10px; }
-  .th, .tr { display: grid; grid-template-columns: minmax(160px, 1.1fr) 1.6fr 64px 52px; align-items: center; gap: 16px; padding: 0 12px; }
-  .th { height: 28px; }
+  .th, .tr { display: grid; grid-template-columns: minmax(160px, 1.1fr) 1.6fr 72px 56px; align-items: center; gap: 18px; }
+  .th { height: 30px; align-items: end; padding-bottom: 8px; }
   .th span:nth-child(2) { grid-column: 3; text-align: right; }
   .th span:nth-child(3) { text-align: right; }
-  .tr { height: 36px; border-radius: 9px; }
-  .tr:hover { background: rgb(255 255 255 / 0.03); }
-  .tn { display: flex; align-items: center; gap: 9px; padding-left: calc(var(--depth) * 20px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .tr { height: 34px; border-top: 1px solid var(--line); }
+  .tn { display: flex; align-items: center; gap: 9px; padding-left: calc(var(--depth) * 22px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--soft); }
+  .tr.parent .tn { color: var(--text); font-weight: 600; }
   .tn.muted { color: var(--faint); font-style: italic; }
-  .bar { height: 6px; border-radius: 6px; background: var(--bg); overflow: hidden; }
-  .bar span { display: block; height: 100%; border-radius: 6px; background: var(--c); opacity: 0.85; }
+  .bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 4px; background: var(--c); }
   .t { text-align: right; font-weight: 500; }
   .p { text-align: right; color: var(--faint); }
-  .none { margin: 0; padding: 20px; text-align: center; color: var(--faint); }
+  .none { margin: 0; padding: 20px 0; color: var(--faint); border-top: 1px solid var(--line); }
 </style>
